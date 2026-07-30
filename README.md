@@ -1,58 +1,248 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# CRUD API - Laravel Learning Progress
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## Project Overview
 
-## About Laravel
+This project is a RESTful CRUD API built using the Laravel Framework and MySQL. The project is being developed step by step to understand Laravel architecture, REST API development, and backend best practices.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+---
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+# Tech Stack
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+- Laravel
+- PHP
+- MySQL
+- Composer
+- Artisan CLI
+- Postman
 
-## Learning Laravel
+---
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+# Project Setup
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+- Created Laravel project (`crud-api`)
+- Configured project environment
+- Connected Laravel with MySQL
+- Created MySQL database
+- Successfully ran database migrations
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+---
 
-## Agentic Development
+# Database
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+## Users Table
 
-```bash
-composer require laravel/boost --dev
+Created `users` table with the following columns:
 
-php artisan boost:install
+- id
+- name
+- email
+- phone
+- city
+- created_at
+- updated_at
+
+## Admins Table
+
+Created `admins` table with the following columns:
+
+- id
+- name
+- email
+- department
+- created_at
+- updated_at
+
+---
+
+# Models
+
+Created Eloquent Models
+
+- User
+- Admin
+
+Configured:
+
+- Mass Assignment (`$fillable`)
+- HasFactory Trait
+
+---
+
+# Controllers
+
+Created API Controllers
+
+- UserController
+- AdminController
+
+Implemented CRUD methods
+
+- index()
+- store()
+- show()
+- update()
+- destroy()
+
+---
+
+# API Routes
+
+Configured REST API routes using
+
+```php
+Route::apiResource('users', UserController::class);
+
+Route::apiResource('admins', AdminController::class);
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+---
 
-## Contributing
+# User CRUD API
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+Implemented
 
-## Code of Conduct
+- Create User
+- Get All Users
+- Get User By ID
+- Update User
+- Delete User
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+# Admin CRUD API
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Implemented
 
-## License
+- Create Admin
+- Get All Admins
+- Get Admin By ID
+- Update Admin
+- Delete Admin
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+---
+
+# Validation
+
+Implemented request validation
+
+### User
+
+- name
+- email
+- phone
+- city
+
+### Admin
+
+- name
+- email
+- department
+
+---
+
+# Database Operations
+
+Used Eloquent ORM
+
+Methods used
+
+- create()
+- all()
+- findOrFail()
+- update()
+- delete()
+
+---
+
+# HTTP Methods
+
+- GET
+- POST
+- PUT
+- DELETE
+
+---
+
+# Response Format
+
+Returning JSON responses using
+
+```php
+return response()->json([
+    'message' => '',
+    'data' => []
+]);
+```
+
+---
+
+# Testing
+
+Tested APIs using
+
+- Postman
+
+Verified
+
+- Create
+- Read
+- Update
+- Delete
+
+operations successfully.
+
+---
+
+# Current Progress
+
+✅ Laravel Project Setup
+
+✅ MySQL Configuration
+
+✅ User Model
+
+✅ Admin Model
+
+✅ User Migration
+
+✅ Admin Migration
+
+✅ API Controllers
+
+✅ REST API Routes
+
+✅ User CRUD API
+
+✅ Admin CRUD API
+
+✅ Request Validation
+
+✅ JSON Responses
+
+✅ MySQL Integration
+
+✅ Postman Testing
+
+---
+
+# Upcoming Tasks
+
+- Add password column to users table
+- Hash passwords using Laravel Hash Facade
+- Hide password using `$hidden`
+- Improve API response structure
+- Form Request Validation
+- API Resources
+- Exception Handling
+- Authentication using Laravel Sanctum
+- Role-Based Authorization
+- Pagination
+- Search API
+- Sorting
+- Filtering
+
+---
+
+## Status
+
+Project is currently focused on building a clean REST API architecture before implementing authentication and advanced Laravel features.
