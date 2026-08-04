@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\User;
 use Illuminate\Support\Facades\Hash;
+use App\Http\Requests\StoreUserRequest;
+use App\Http\Requests\UpdateUserRequest;
 
 class UserController extends Controller
 {
@@ -20,27 +22,41 @@ class UserController extends Controller
     /**
      * Store a newly created resource in storage.
      */
-    public function store(Request $request)
-{
-    $validated = $request->validate([
-        '*.name' => 'required|string|max:255',
-        '*.email' => 'required|email|unique:users,email',
-        '*.password' => 'required|string|min:8',
-        '*.phone' => 'nullable|string|max:20',
-        '*.city' => 'nullable|string|max:255',
-    ]);
+    public function store(StoreUserRequest $request){
 
-    $users = [];
+       $validated = $request->validated();
 
-    foreach ($validated as $user) {
+    foreach ($validated as &$user) {
         $user['password'] = Hash::make($user['password']);
-        $users[] = User::create($user);
+        $user['created_at'] = now(); 
+        $user['updated_at'] = now();
     }
 
+    User::insert($validated);
+
     return response()->json([
-        'message' => 'Users created successfully',
-        'data' => $users
+        'message' => 'Users created successfully'
     ], 201);
+
+    // $validated = $request->validate([
+    //     '*.name' => 'required|string|max:255',
+    //     '*.email' => 'required|email|unique:users,email',
+    //     '*.password' => 'required|string|min:8',
+    //     '*.phone' => 'nullable|string|max:20',
+    //     '*.city' => 'nullable|string|max:255',
+    // ]);
+
+    // $users = [];
+
+    // foreach ($validated as $user) {
+    //     $user['password'] = Hash::make($user['password']);
+    //     $users[] = User::create($user);
+    // }
+
+    // return response()->json([
+    //     'message' => 'Users created successfully',
+    //     'data' => $users
+    // ], 201);
 }
 
     /**
@@ -56,26 +72,18 @@ class UserController extends Controller
     /**
      * Update the specified resource in storage.
      */
-    public function update(Request $request, string $id){
-    $user = User::findOrFail($id);
+    public function update(UpdateUserRequest $request, string $id){
+         $user = User::findOrFail($id);
 
-    $validated = $request->validate([
-        'name' => 'sometimes|required|string|max:255',
-        'email' => 'sometimes|required|email|unique:users,email,' . $id,
-        'password' => 'nullable|string|min:8',
-        'phone' => 'nullable|string|max:15',
-        'city' => 'nullable|string|max:255',
-    ]);
+        $validated = $request->validated();
 
-    if ($request->filled('password')) {
+         if ($request->filled('password')) {
+              $validated['password'] = Hash::make($validated['password']);
+        }
 
-    $validated['password'] = Hash::make($validated['password']);
+        $user->update($validated);
 
-   }
-
-    $user->update($validated);
-
-    return response()->json([
+      return response()->json([
         'message' => 'User updated successfully',
         'data' => $user
     ]);
