@@ -35,7 +35,8 @@ class UserController extends Controller
     User::insert($validated);
 
     return response()->json([
-        'message' => 'Users created successfully'
+        'message' => 'Users created successfully',
+        'data' =>$user 
     ], 201);
 
     // $validated = $request->validate([
